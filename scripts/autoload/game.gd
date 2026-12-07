@@ -11,10 +11,22 @@ const LEVEL_SCENES := [
 	"res://scenes/levels/final_room.tscn",
 ]
 const LEVEL_NAMES := ["La Entrada de la Selva", "El Río de los Puentes", "El Templo Antiguo", "La Sala del Tesoro"]
+## Lo que el niño practica en cada nivel (se muestra en las escenas de carga y transición).
+const LEVEL_SKILLS := [
+	"Contar y clasificar objetos por su tipo",
+	"Descubrir patrones en secuencias numéricas",
+	"Resolver sumas y restas sencillas",
+	"Unir los tres códigos en el orden correcto",
+]
+## Icono de cada nivel (los mismos del HUD) y el cofre para la sala final.
+const LEVEL_ICONS := ["icon_leaf", "icon_wave", "icon_temple", "chest_closed"]
 ## Código de 2 dígitos que entrega cada nivel (puertas 1, 2 y 3).
 const SOLUTIONS := ["53", "85", "92"]
 const MENU_SCENE := "res://scenes/main_menu.tscn"
 const VICTORY_SCENE := "res://scenes/victory.tscn"
+const LOADING_SCENE := "res://scenes/loading.tscn"
+const TRANSITION_SCENE := "res://scenes/transition.tscn"
+const CREDITS_SCENE := "res://scenes/credits.tscn"
 const SAVE_PATH := "user://progreso.cfg"
 
 var codes: Array[String] = ["", "", ""]
@@ -146,13 +158,21 @@ func complete_level(level: int, code: String) -> void:
 	save_data()
 
 
+## Para entrar a un nivel se pasa primero por la escena de carga, que carga el
+## nivel en segundo plano y luego cambia a él (ver loading_screen.gd).
 func goto_level(level: int) -> void:
 	current_level = level
-	change_scene(LEVEL_SCENES[level])
+	change_scene(LOADING_SCENE)
 
 
+## Al cruzar la puerta de un nivel se muestra la escena de transición con el
+## código obtenido; desde ahí el botón "Continuar" llama a goto_level(siguiente).
 func next_level() -> void:
-	goto_level(current_level + 1)
+	change_scene(TRANSITION_SCENE)
+
+
+func show_credits() -> void:
+	change_scene(CREDITS_SCENE)
 
 
 func finish_game() -> void:
@@ -176,7 +196,9 @@ func go_to_menu() -> void:
 	change_scene(MENU_SCENE)
 
 
-func change_scene(path: String) -> void:
+## Cambia de escena con un fundido a verde oscuro. "target" puede ser la ruta de
+## una escena (String) o una escena ya cargada (PackedScene, la usa la escena de carga).
+func change_scene(target: Variant) -> void:
 	if _changing:
 		return
 	_changing = true
@@ -184,7 +206,10 @@ func change_scene(path: String) -> void:
 	tw.tween_property(_fade, "modulate:a", 1.0, 0.35)
 	await tw.finished
 	get_tree().paused = false
-	get_tree().change_scene_to_file(path)
+	if target is PackedScene:
+		get_tree().change_scene_to_packed(target)
+	else:
+		get_tree().change_scene_to_file(target)
 	await get_tree().process_frame
 	await get_tree().process_frame
 	var tw2 := create_tween()

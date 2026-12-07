@@ -15,7 +15,7 @@ func _ready() -> void:
 	_build_menu()
 	_options = _build_options()
 	_howto = _build_howto()
-	var footer := UI.label("UTP · FISC · Animación y Producción Digital · Proyecto 2 · 2026", 16, Color.WHITE, 5, UI.INK)
+	var footer := UI.label("UTP · FISC · Animación y Producción Digital · Proyecto Semestral · 2026", 16, Color.WHITE, 5, UI.INK)
 	footer.position = Vector2(20, 690)
 	add_child(footer)
 
@@ -112,9 +112,18 @@ func _build_menu() -> void:
 	var opt := UI.button("Opciones", UI.BLUE, 30, true)
 	opt.pressed.connect(func(): _show(_options))
 	_menu.add_child(opt)
-	var quit := UI.button("Salir", UI.RED, 30, true)
+	# Créditos y Salir van en la misma fila para que el menú no crezca hacia abajo.
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	_menu.add_child(row)
+	var credits := UI.button("Créditos", UI.ORANGE, 26, true)
+	credits.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	credits.pressed.connect(Game.show_credits)
+	row.add_child(credits)
+	var quit := UI.button("Salir", UI.RED, 26, true)
+	quit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	quit.pressed.connect(func(): get_tree().quit())
-	_menu.add_child(quit)
+	row.add_child(quit)
 	_menu.get_child(0).grab_focus.call_deferred()
 
 

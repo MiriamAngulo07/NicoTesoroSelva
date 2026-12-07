@@ -90,7 +90,8 @@ func _test_logic() -> void:
 
 # --------------------------------------------------------------- ESCENAS
 func _test_scenes() -> void:
-	var paths := [Game.MENU_SCENE] + Game.LEVEL_SCENES + [Game.VICTORY_SCENE]
+	var paths := [Game.MENU_SCENE] + Game.LEVEL_SCENES + [Game.VICTORY_SCENE, Game.LOADING_SCENE,
+			Game.TRANSITION_SCENE, Game.CREDITS_SCENE]
 	for path in paths:
 		var packed: PackedScene = load(path)
 		check(packed != null, "Escena existe: " + str(path))
@@ -105,6 +106,56 @@ func _test_scenes() -> void:
 					"Nivel tiene Nico, HUD, diálogo y pausa: " + str(path))
 		s.queue_free()
 		await frames(2)
+	await _test_flow_scenes()
+
+
+## Escenas de carga, transición y créditos (requisitos mínimos del semestral).
+func _test_flow_scenes() -> void:
+	# Carga: debe cargar el nivel pedido en segundo plano y llenar la barra.
+	Game.current_level = 1
+	var loading: LoadingScreen = load(Game.LOADING_SCENE).instantiate()
+	add_child(loading)
+	await frames(2)
+	check(loading.target_path == Game.LEVEL_SCENES[1], "Carga: prepara la escena del nivel elegido")
+	await secs(LoadingScreen.MIN_TIME + 1.2)
+	check(loading._done, "Carga: la barra llega al 100 % y el nivel queda cargado")
+	check(loading.loaded_scene != null and loading.loaded_scene.resource_path == Game.LEVEL_SCENES[1], "Carga: el nivel quedó en memoria para entrar sin esperas")
+	loading.queue_free()
+	await frames(2)
+	# Transición: muestra el código del nivel que se acaba de pasar.
+	Game.current_level = 0
+	var tr: LevelTransition = load(Game.TRANSITION_SCENE).instantiate()
+	add_child(tr)
+	await frames(4)
+	check(tr.level == 0 and _has_text(tr, "¡Nivel 1 superado!"), "Transición: anuncia el nivel superado")
+	check(_has_text(tr, "Siguiente: Nivel 2 · " + Game.LEVEL_NAMES[1]), "Transición: anuncia el siguiente nivel")
+	check(_has_text(tr, "5") and _has_text(tr, "3"), "Transición: muestra los dígitos del código 53")
+	tr.queue_free()
+	await frames(2)
+	# Créditos: aparecen los cinco integrantes y el profesor.
+	var cr: CreditsScreen = load(Game.CREDITS_SCENE).instantiate()
+	add_child(cr)
+	await frames(4)
+	var all_names := true
+	for m in CreditsScreen.TEAM:
+		all_names = all_names and _has_text(cr, m[0])
+	check(all_names and CreditsScreen.TEAM.size() == 5, "Créditos: aparecen los 5 integrantes del equipo")
+	check(_has_text(cr, "Ing. Samuel Jiménez"), "Créditos: aparece el profesor")
+	var y0: float = cr._roll.position.y
+	await secs(0.5)
+	check(cr._roll.position.y < y0, "Créditos: el texto sube por la pantalla")
+	cr.queue_free()
+	await frames(2)
+	Game.current_level = 0
+
+
+func _has_text(root: Node, text: String) -> bool:
+	if root is Label and (root as Label).text == text:
+		return true
+	for c in root.get_children():
+		if _has_text(c, text):
+			return true
+	return false
 
 
 func _pickups(lvl: LevelBase) -> Array:

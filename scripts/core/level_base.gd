@@ -46,16 +46,21 @@ static var _water_shader: Shader
 func _ready() -> void:
 	Game.begin_level(level_index)
 	Audio.play_music(music)
+	# Nombres en español para que el árbol de nodos se lea fácil en el depurador.
 	ground = ShapeLayer.new()
+	ground.name = "Suelo"
 	ground.z_index = -20
 	add_child(ground)
 	water_layer = Node2D.new()
+	water_layer.name = "Agua"
 	water_layer.z_index = -15
 	add_child(water_layer)
 	overlay = ShapeLayer.new()
+	overlay.name = "Orillas"
 	overlay.z_index = -10
 	add_child(overlay)
 	world = Node2D.new()
+	world.name = "Mundo"
 	world.y_sort_enabled = true
 	add_child(world)
 	add_wall(Rect2(-60, -60, 70, 840))
@@ -117,6 +122,7 @@ func on_hint_shown() -> void:
 # ---------------------------------------------------------------- CONSTRUCCIÓN
 func add_wall(r: Rect2) -> StaticBody2D:
 	var b := StaticBody2D.new()
+	b.name = "Limite"
 	var cs := CollisionShape2D.new()
 	var shape := RectangleShape2D.new()
 	shape.size = r.size

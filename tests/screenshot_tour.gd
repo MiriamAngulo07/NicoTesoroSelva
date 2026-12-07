@@ -22,6 +22,7 @@ func _ready() -> void:
 	await _level_3()
 	await _final()
 	await _victory()
+	await _flow_scenes()
 	print("CAPTURAS LISTAS en ", out_dir)
 	get_tree().quit()
 
@@ -220,3 +221,43 @@ func _victory() -> void:
 	await secs(2.6)
 	await shot("24_victoria")
 	v.queue_free()
+
+
+## Escenas de carga, transición y créditos.
+func _flow_scenes() -> void:
+	seed(7)
+	Game.current_level = 0
+	var ld = spawn(Game.LOADING_SCENE)
+	await secs(1.1)
+	await shot("25_carga_nivel1")
+	ld.queue_free()
+	await secs(0.3)
+	Game.current_level = 2
+	ld = spawn(Game.LOADING_SCENE)
+	await secs(1.6)
+	await shot("26_carga_nivel3")
+	ld.queue_free()
+	await secs(0.3)
+	Game.hints_used = [0, 1, 0, 0]
+	Game.level_times = [95.0, 130.0, 160.0, 40.0]
+	Game.current_level = 0
+	var tr = spawn(Game.TRANSITION_SCENE)
+	await secs(2.2)
+	await shot("27_transicion_nivel1")
+	tr.queue_free()
+	await secs(0.3)
+	Game.current_level = 1
+	tr = spawn(Game.TRANSITION_SCENE)
+	await secs(2.2)
+	await shot("28_transicion_nivel2")
+	tr.queue_free()
+	await secs(0.3)
+	var cr = spawn(Game.CREDITS_SCENE)
+	await secs(0.3)
+	cr._roll.position.y = 40.0
+	await secs(0.2)
+	await shot("29_creditos_equipo")
+	cr._roll.position.y = -560.0
+	await secs(0.2)
+	await shot("30_creditos_universidad")
+	cr.queue_free()
