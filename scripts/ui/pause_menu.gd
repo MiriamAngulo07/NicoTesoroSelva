@@ -9,6 +9,7 @@ signal quit_requested
 var _root: Control
 
 
+# Construye las opciones y conecta las acciones de la pausa.
 func _ready() -> void:
 	layer = 30
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -46,6 +47,7 @@ func is_open() -> bool:
 	return _root.visible
 
 
+# Muestra el panel que permite continuar, reiniciar o regresar al menú.
 func open() -> void:
 	_root.visible = true
 	get_tree().paused = true
@@ -53,6 +55,7 @@ func open() -> void:
 	create_tween().tween_property(_root, "modulate:a", 1.0, 0.15)
 
 
+# Cierra el panel de pausa para que pueda continuar la partida.
 func close() -> void:
 	_root.visible = false
 	get_tree().paused = false

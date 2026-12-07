@@ -36,6 +36,7 @@ var _nico: AnimatedSprite2D
 var _percent: Label
 
 
+# Lee el índice guardado en Game, configura la pantalla y solicita la carga en segundo plano de la escena del nivel.
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	level = clampi(Game.current_level, 0, Game.LEVEL_SCENES.size() - 1)
@@ -45,6 +46,7 @@ func _ready() -> void:
 	_requested = ResourceLoader.load_threaded_request(target_path) == OK
 
 
+# Consulta el estado de la solicitud de carga y actualiza la barra mientras espera el recurso.
 func _process(delta: float) -> void:
 	_elapsed += delta
 	var real := 1.0
@@ -68,6 +70,7 @@ func _exit_tree() -> void:
 		ResourceLoader.load_threaded_get(target_path)
 
 
+# Entrega la escena ya cargada a Game para completar el cambio de pantalla.
 func _finish() -> void:
 	_done = true
 	if _requested:
@@ -82,6 +85,7 @@ func _finish() -> void:
 	Game.change_scene(loaded_scene if loaded_scene != null else target_path)
 
 
+# Actualiza los elementos visuales que representan el progreso.
 func _draw_progress(p: float) -> void:
 	_fill.size.x = maxf(BAR_SIZE.x * p, 34.0)
 	_nico.position.x = BAR_POS.x + BAR_SIZE.x * p

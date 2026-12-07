@@ -35,6 +35,7 @@ func add_texrect(r: Rect2, tex: Texture2D, c := Color.WHITE) -> void:
 
 
 ## Camino de tierra con borde más oscuro y juntas redondeadas.
+# Registra la geometría del sendero para dibujar el terreno del nivel.
 func add_dirt_path(pts: PackedVector2Array, w := 70.0) -> void:
 	add_path(pts, w + 12.0, Color("#a77b4c"))
 	add_path(pts, w, Color("#d8b07a"))
@@ -46,6 +47,7 @@ func add_dirt_path(pts: PackedVector2Array, w := 70.0) -> void:
 			add_circle(p, randf_range(2.5, 4.5), Color("#b99062"))
 
 
+# Dibuja las formas que el nivel registró en esta capa.
 func _draw() -> void:
 	if texture:
 		draw_texture_rect(texture, area, true, texture_tint)

@@ -21,6 +21,7 @@ func _init(collected_values: Array = []) -> void:
 		stones.sort()
 
 
+# Busca el hueco marcado con -1 y calcula la diferencia entre dos valores conocidos adyacentes. Aplica esa diferencia al vecino del hueco.
 static func missing_value(row: Array) -> int:
 	var idx := row.find(-1)
 	var diff := 0
@@ -33,6 +34,7 @@ static func missing_value(row: Array) -> int:
 	return int(row[idx + 1]) - diff
 
 
+# Une la respuesta de la primera fila con la de la segunda, en ese orden.
 static func expected_code() -> String:
 	return str(missing_value(ROWS[0])) + str(missing_value(ROWS[1]))
 
@@ -78,6 +80,7 @@ func build_content() -> void:
 	say("Arrastra la piedra que falta en cada fila del puente.")
 
 
+# Comprueba la fila donde se soltó la piedra y compara su número con el valor calculado para el hueco.
 func _on_dropped(item: PuzzlePanel.Draggable) -> void:
 	for r in _slots.size():
 		if _row_done[r]:
@@ -103,6 +106,7 @@ func _on_dropped(item: PuzzlePanel.Draggable) -> void:
 	item.go_home()
 
 
+# Explica el salto numérico de la fila que se acaba de completar.
 func _show_steps(r: int) -> void:
 	var txt := step_text(ROWS[r])
 	for i in 4:

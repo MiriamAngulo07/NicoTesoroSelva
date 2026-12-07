@@ -48,6 +48,7 @@ var _fade: ColorRect
 var _changing := false
 
 
+# Prepara las acciones, el fundido y el guardado antes de que el jugador use el menú.
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_register_inputs()
@@ -62,6 +63,7 @@ func _exit_tree() -> void:
 	LevelBase.clear_cache()
 
 
+# InputMap relaciona los nombres de acciones con las teclas. Nico consulta las acciones, por lo que aquí se pueden modificar los controles.
 func _register_inputs() -> void:
 	var map := {
 		"move_left": [KEY_A, KEY_LEFT], "move_right": [KEY_D, KEY_RIGHT],
@@ -93,6 +95,7 @@ func is_embedded() -> bool:
 	return Engine.has_method("is_embedded_in_editor") and bool(Engine.call("is_embedded_in_editor"))
 
 
+# La capa de fundido cubre la pantalla durante los cambios de escena.
 func _build_fade() -> void:
 	_fade_layer = CanvasLayer.new()
 	_fade_layer.layer = 100
@@ -106,6 +109,7 @@ func _build_fade() -> void:
 
 
 # ------------------------------------------------------------------ PROGRESO
+# Transforma la cantidad de pistas en estrellas: cero da tres, una o dos dan dos y desde tres se da una.
 func stars_for(hints: int) -> int:
 	if hints <= 0:
 		return 3
@@ -118,6 +122,7 @@ func level_stars(level: int) -> int:
 	return stars_for(hints_used[level])
 
 
+# Concatena las soluciones de los tres niveles en su orden original para obtener los seis dígitos de la sala final.
 func final_code() -> String:
 	return "".join(SOLUTIONS)
 
@@ -126,6 +131,7 @@ func use_hint() -> void:
 	hints_used[current_level] += 1
 
 
+# Reinicia los datos de la partida, guarda ese estado y solicita la carga del primer nivel, cuyo índice es cero.
 func new_game() -> void:
 	codes = ["", "", ""]
 	hints_used = [0, 0, 0, 0]
@@ -135,6 +141,7 @@ func new_game() -> void:
 	goto_level(0)
 
 
+# Acota el nivel desbloqueado a un índice válido antes de retomar la partida.
 func continue_game() -> void:
 	goto_level(clampi(unlocked_level, 0, LEVEL_SCENES.size() - 1))
 
@@ -143,12 +150,14 @@ func has_progress() -> bool:
 	return unlocked_level > 0
 
 
+# Registra qué nivel comienza y toma el instante que servirá para calcular su duración.
 func begin_level(level: int) -> void:
 	current_level = level
 	_level_start_ms = Time.get_ticks_msec()
 
 
 ## Se llama cuando el jugador abre la puerta del nivel con su código.
+# Registra el código, calcula el tiempo transcurrido, actualiza el mayor nivel desbloqueado y persiste el avance.
 func complete_level(level: int, code: String) -> void:
 	if level < codes.size():
 		codes[level] = code
@@ -160,6 +169,7 @@ func complete_level(level: int, code: String) -> void:
 
 ## Para entrar a un nivel se pasa primero por la escena de carga, que carga el
 ## nivel en segundo plano y luego cambia a él (ver loading_screen.gd).
+# Selecciona el índice que leerá la pantalla de carga para ubicar la escena correspondiente.
 func goto_level(level: int) -> void:
 	current_level = level
 	change_scene(LOADING_SCENE)
@@ -167,10 +177,12 @@ func goto_level(level: int) -> void:
 
 ## Al cruzar la puerta de un nivel se muestra la escena de transición con el
 ## código obtenido; desde ahí el botón "Continuar" llama a goto_level(siguiente).
+# Abre la pantalla de transición. El índice actual se conserva para que esa pantalla pueda mostrar el resultado del nivel recién completado.
 func next_level() -> void:
 	change_scene(TRANSITION_SCENE)
 
 
+# Centraliza el destino de los botones de Créditos del menú y de la victoria.
 func show_credits() -> void:
 	change_scene(CREDITS_SCENE)
 
@@ -198,6 +210,7 @@ func go_to_menu() -> void:
 
 ## Cambia de escena con un fundido a verde oscuro. "target" puede ser la ruta de
 ## una escena (String) o una escena ya cargada (PackedScene, la usa la escena de carga).
+# La bandera _changing evita cambios simultáneos. Tras oscurecer, se cambia por ruta o por PackedScene y después se retira el fundido.
 func change_scene(target: Variant) -> void:
 	if _changing:
 		return
@@ -227,6 +240,7 @@ func apply_settings() -> void:
 			win.mode = mode
 
 
+# Serializa el progreso y las preferencias con ConfigFile. Una ruta opcional permite usar un archivo independiente en las pruebas.
 func save_data(path := "") -> Error:
 	if path == "":
 		path = save_path
@@ -243,6 +257,7 @@ func save_data(path := "") -> Error:
 	return cf.save(path)
 
 
+# Recupera los datos persistidos y usa los valores por defecto cuando falta una clave.
 func load_data(path := "") -> void:
 	if path == "":
 		path = save_path

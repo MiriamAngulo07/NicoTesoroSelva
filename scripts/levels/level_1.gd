@@ -13,6 +13,7 @@ var fruits := 0
 var sorted := false
 
 
+# Define los datos propios de la selva antes de que LevelBase monte la escena.
 func _init() -> void:
 	level_index = 0
 	music = "jungle"
@@ -20,6 +21,7 @@ func _init() -> void:
 	start_pos = Vector2(110, 560)
 
 
+# Construye el sendero y los límites, coloca a Toto y reparte las ocho frutas entre el mapa y los arbustos.
 func build_level() -> void:
 	ground.texture = Art.tex("grass")
 	ground.add_dirt_path(PackedVector2Array([Vector2(-20, 560), Vector2(220, 545), Vector2(420, 470),
@@ -89,6 +91,7 @@ func mission_block() -> String:
 	return "" if talked else "¡Primero habla con Toto!"
 
 
+# Suma una fruta y actualiza el objetivo. Al llegar a ocho, Toto reacciona para indicar que puedes volver con él.
 func on_pickup(_item: Pickup) -> void:
 	fruits += 1
 	update_objective()
@@ -96,6 +99,7 @@ func on_pickup(_item: Pickup) -> void:
 		toto.hop()
 
 
+# Evalúa el progreso de la misión en orden: presentar la tarea, informar cuántas frutas faltan, abrir el acertijo o recordar la clave.
 func _on_toto() -> void:
 	if not talked:
 		talked = true
@@ -115,6 +119,7 @@ func _on_toto() -> void:
 		await say("Toto", ["El candado pide primero cuántas bananas y luego cuántos mangos. ¡Tú puedes!"], toto)
 
 
+# Marca el acertijo como resuelto, anima a los personajes y explica el orden de la clave: bananas y luego mangos.
 func _on_sorted() -> void:
 	sorted = true
 	toto.cheer()
@@ -124,6 +129,7 @@ func _on_sorted() -> void:
 			"Los antiguos exploradores usaban frutas como clave: el candado tiene una banana y un mango. ¡Ya sabes qué números poner!"], toto)
 
 
+# Si el acertijo sigue pendiente, muestra un recordatorio. Una vez resuelto, abre el candado con la primera solución global.
 func _on_gate() -> void:
 	if not sorted:
 		await say("Nico", ["La puerta tiene un candado con dibujos de una banana y un mango...",

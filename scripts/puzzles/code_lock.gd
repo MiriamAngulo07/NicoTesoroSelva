@@ -21,10 +21,12 @@ func _init(code: String, icons: Array[Texture2D], captions: Array[String] = [], 
 	card_size = Vector2(980 if code.length() > 2 else 820, 580)
 
 
+# Compara la clave introducida con la solución exacta, incluido el orden de los dígitos.
 static func check(entered: String, expected: String) -> bool:
 	return entered == expected
 
 
+# Une las cifras de los diales para construir la cadena que se va a validar.
 func current_code() -> String:
 	var s := ""
 	for d in _digits:
@@ -140,6 +142,7 @@ class ArrowGlyph extends Control:
 		draw_polyline(outline, Color("#3a2a1e"), 3.0, true)
 
 
+# Usa posmod con base diez para que el dial vuelva a cero después de nueve y a nueve antes de cero.
 func _turn(i: int, delta: int) -> void:
 	if is_solved:
 		return
@@ -157,6 +160,7 @@ func set_code(code: String) -> void:
 		_labels[i].text = code[i]
 
 
+# La respuesta correcta emite solved y cierra el panel. La respuesta incorrecta da retroalimentación y deja intentar otra vez.
 func _try_open() -> void:
 	if is_solved:
 		return

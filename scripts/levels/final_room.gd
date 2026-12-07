@@ -23,6 +23,7 @@ func _init() -> void:
 	start_pos = Vector2(640, 650)
 
 
+# Coloca la puerta dorada, los guías y el cofre con su zona interactiva.
 func build_level() -> void:
 	ground.texture = Art.tex("cave_floor")
 	ground.add_rect(Rect2(0, 0, 1280, 318), Color("#4a3426"))
@@ -97,6 +98,7 @@ func on_level_start() -> void:
 				"Míralos arriba a la izquierda: hoja, ola y templo. ¡Ponlos en ese mismo orden!"], lola)
 
 
+# Registra el saludo a los guías y presenta el objetivo de reunir los seis dígitos.
 func _talk_helpers() -> void:
 	talked = true
 	if gate.is_open:
@@ -105,6 +107,7 @@ func _talk_helpers() -> void:
 		await say("Lola", ["Usa tus códigos en orden: primero el de la hoja, luego el de la ola y al final el del templo."], lola)
 
 
+# Comprueba el saludo y valida la clave completa. Al abrir la puerta habilita la interacción con el cofre.
 func _on_gate() -> void:
 	if not talked:
 		await say("Nico", ["Toto y Lola me están esperando. ¡Primero voy a saludarlos!"])
@@ -128,6 +131,7 @@ func _on_gate() -> void:
 	await say("Nico", ["¡Ahí está! ¡El cofre del tesoro del abuelo!"])
 
 
+# Bloquea aperturas repetidas y ejecuta la secuencia de celebración y fin de partida.
 func _open_chest() -> void:
 	if chest_open:
 		return

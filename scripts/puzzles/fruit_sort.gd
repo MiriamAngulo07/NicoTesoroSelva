@@ -20,6 +20,7 @@ func _init() -> void:
 	card_size = Vector2(1000, 620)
 
 
+# Cuenta cuántas piezas de un tipo hay en FRUITS, la lista que usa el acertijo.
 static func count_of(kind: String) -> int:
 	var n := 0
 	for f in FRUITS:
@@ -28,6 +29,7 @@ static func count_of(kind: String) -> int:
 	return n
 
 
+# Forma la clave con el número de bananas seguido del número de mangos.
 static func expected_code() -> String:
 	return str(count_of("banana")) + str(count_of("mango"))
 
@@ -55,6 +57,7 @@ func build_content() -> void:
 	say("Arrastra cada fruta a su cesta con el mouse.")
 
 
+# Comprueba la cesta en la que se soltó la pieza y solo registra la colocación si corresponde a su tipo.
 func _on_dropped(item: PuzzlePanel.Draggable) -> void:
 	for b in _baskets:
 		if b.get_rect().has_point(item.center()):
@@ -75,6 +78,7 @@ func _on_dropped(item: PuzzlePanel.Draggable) -> void:
 	item.go_home()
 
 
+# Al completar la clasificación, prepara el teclado numérico y empieza las preguntas de conteo.
 func _start_counting() -> void:
 	_phase = "count"
 	Audio.play("correct")
@@ -100,6 +104,7 @@ func _ask() -> void:
 		say("¿Cuántos mangos hay en la cesta? Cuéntalos y elige el número.")
 
 
+# Comprueba el número elegido para el tipo actual. Al completar ambos conteos muestra la clave y da el acertijo por resuelto.
 func _answer(n: int) -> void:
 	if _phase != "count":
 		return

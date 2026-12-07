@@ -15,6 +15,7 @@ var _music_b: AudioStreamPlayer
 var _current_music := ""
 
 
+# Prepara los canales y reproductores que se comparten durante toda la partida.
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_ensure_bus("Music")
@@ -61,6 +62,7 @@ func _make_music_player() -> AudioStreamPlayer:
 
 
 ## Reproduce un efecto. volume_db relativo, vary = variación aleatoria de tono.
+# Reproduce un efecto identificado por su nombre, como pickup o correct.
 func play(sfx_name: String, volume_db := 0.0, vary := false) -> void:
 	if not _sfx.has(sfx_name):
 		push_warning("SFX inexistente: %s" % sfx_name)
@@ -75,6 +77,7 @@ func play(sfx_name: String, volume_db := 0.0, vary := false) -> void:
 
 
 ## Cambia la música con un fundido cruzado de 1 segundo.
+# Selecciona la pista asociada con la escena.
 func play_music(music_name: String) -> void:
 	if music_name == _current_music:
 		return
@@ -96,6 +99,7 @@ func play_music(music_name: String) -> void:
 	tw.chain().tween_callback(old.stop)
 
 
+# Aplica los volúmenes de música y efectos a sus canales de audio.
 func set_volumes(music_linear: float, sfx_linear: float) -> void:
 	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Music"), linear_to_db(maxf(music_linear, 0.0001)))
 	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("SFX"), linear_to_db(maxf(sfx_linear, 0.0001)))

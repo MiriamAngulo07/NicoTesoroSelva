@@ -22,6 +22,7 @@ func _init() -> void:
 	start_pos = Vector2(120, 620)
 
 
+# Arma el templo y ubica las estatuas, el altar, a Lola y la puerta de salida.
 func build_level() -> void:
 	ground.texture = Art.tex("stone_floor")
 	ground.add_rect(Rect2(0, 0, 1280, 250), Color("#8d7a5c"))
@@ -70,6 +71,7 @@ func build_level() -> void:
 	_add_fireflies()
 
 
+# Crea la estatua con su zona interactiva y asocia la interacción con el animal correspondiente.
 func _add_statue(animal: String, pos: Vector2) -> void:
 	var st := add_prop("statue_" + animal, pos, Vector2(84, 30), 46.0)
 	var dots := Dots.new(AltarPuzzle.CLUES[animal])
@@ -140,6 +142,7 @@ func _on_statue(animal: String) -> void:
 	await _read_statue(animal)
 
 
+# Registra el valor del animal como pista y actualiza el progreso de la búsqueda.
 func _read_statue(animal: String) -> void:
 	var first := not clues.has(animal)
 	clues[animal] = AltarPuzzle.CLUES[animal]
@@ -157,6 +160,7 @@ func _read_statue(animal: String) -> void:
 		await say("Nico", ["¡Ya leí las tres estatuas! Lo anoté todo en mi libreta. Ahora, al altar."])
 
 
+# Comprueba si el jugador reunió las pistas y abre las operaciones cuando cumple las condiciones.
 func _on_altar() -> void:
 	if not talked:
 		await say("Nico", ["Un altar con dibujos de animales... Primero escucharé a Lola."])
@@ -191,6 +195,7 @@ func _on_lola() -> void:
 		await say("Lola", ["¡Abre la gran puerta con el 9 y el 2!"], lola)
 
 
+# Comprueba que el altar esté resuelto antes de mostrar el candado del templo.
 func _on_gate() -> void:
 	if not solved:
 		await say("Nico", ["La gran puerta tiene un candado de 2 números... Seguro que el altar tiene la respuesta."])

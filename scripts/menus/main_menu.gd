@@ -7,6 +7,7 @@ var _options: PanelContainer
 var _howto: PanelContainer
 
 
+# Al entrar en la escena, inicia la música y construye la pantalla. Los paneles se guardan en variables para alternar su visibilidad.
 func _ready() -> void:
 	Audio.play_music("jungle")
 	set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -20,6 +21,7 @@ func _ready() -> void:
 	add_child(footer)
 
 
+# Coloca la decoración y los personajes que forman el fondo animado del menú.
 func _build_background() -> void:
 	var bg := ShapeLayer.new()
 	bg.texture = Art.tex("grass")
@@ -80,6 +82,7 @@ func _build_background() -> void:
 	add_child(leaves)
 
 
+# Coloca el logo del juego sobre el fondo.
 func _build_logo() -> void:
 	var logo := UI.tex_rect(Art.tex("logo"), Vector2(700, 213))
 	logo.position = Vector2(290, 8)
@@ -89,6 +92,7 @@ func _build_logo() -> void:
 	tw.tween_property(logo, "position:y", 8.0, 1.6).set_trans(Tween.TRANS_SINE)
 
 
+# Crea la columna vertical y decide sus botones con Game.has_progress(). Cada señal pressed queda conectada a la función que se ejecutará al pulsar.
 func _build_menu() -> void:
 	_menu = VBoxContainer.new()
 	_menu.add_theme_constant_override("separation", 12)
@@ -127,6 +131,7 @@ func _build_menu() -> void:
 	_menu.get_child(0).grab_focus.call_deferred()
 
 
+# Construye la tarjeta común de los paneles y devuelve tanto el panel exterior como la columna donde se colocan sus controles.
 func _card(title_text: String) -> Array:
 	var p := PanelContainer.new()
 	p.add_theme_stylebox_override("panel", UI.panel_style(UI.CREAM, 30, 6))
@@ -143,6 +148,7 @@ func _card(title_text: String) -> Array:
 	return [p, vb]
 
 
+# Cada control toma su valor inicial de Game. Los deslizadores y el interruptor notifican sus cambios mediante señales.
 func _build_options() -> PanelContainer:
 	var parts := _card("Opciones")
 	var vb: VBoxContainer = parts[1]
@@ -166,17 +172,20 @@ func _on_fullscreen_toggled(on: bool, b: Button) -> void:
 	_style_fullscreen(b)
 
 
+# Sincroniza el texto del botón con su estado y explica la limitación del juego incrustado en el editor.
 func _style_fullscreen(b: Button) -> void:
 	b.text = "Pantalla completa: " + ("SÍ" if b.button_pressed else "NO") + "  (F11)"
 	if Game.is_embedded():
 		b.tooltip_text = "Dentro del editor de Godot no se puede; en el .exe sí funciona."
 
 
+# Actualiza el volumen global de música y aplica el valor a los canales de audio.
 func _on_music(v: float) -> void:
 	Game.music_volume = v
 	Game.apply_settings()
 
 
+# Aplica el volumen de efectos y reproduce una muestra para que el jugador escuche el cambio.
 func _on_sfx(v: float) -> void:
 	Game.sfx_volume = v
 	Game.apply_settings()
@@ -188,6 +197,7 @@ func _on_fullscreen(on: bool) -> void:
 	Game.apply_settings()
 
 
+# Guarda los ajustes y vuelve a mostrar la columna principal.
 func _on_options_back() -> void:
 	Game.save_data()
 	_show(null)
@@ -211,6 +221,7 @@ func _slider_row(text: String, value: float, cb: Callable) -> HBoxContainer:
 	return hb
 
 
+# Crea la tarjeta que explica los controles de teclado y ratón.
 func _build_howto() -> PanelContainer:
 	var parts := _card("Cómo jugar")
 	var vb: VBoxContainer = parts[1]
@@ -234,6 +245,7 @@ func _build_howto() -> PanelContainer:
 	return parts[0]
 
 
+# El argumento indica qué tarjeta se muestra. Si es null, oculta ambas tarjetas, muestra el menú y devuelve el foco al primer botón.
 func _show(panel: PanelContainer) -> void:
 	_options.visible = panel == _options
 	_howto.visible = panel == _howto

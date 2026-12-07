@@ -43,6 +43,7 @@ var _exiting := false
 static var _water_shader: Shader
 
 
+# Inicializa las capas, a Nico y la interfaz compartida. Luego llama a build_level(), que cada nivel implementa para colocar sus propios objetos.
 func _ready() -> void:
 	Game.begin_level(level_index)
 	Audio.play_music(music)
@@ -99,10 +100,12 @@ func level_label() -> String:
 
 
 # ---------------------------------------------------------------- VIRTUALES
+# Punto de extensión donde cada nivel coloca el suelo, obstáculos, guías y objetos de su zona.
 func build_level() -> void:
 	pass
 
 
+# Cada nivel redefine este método para mostrar la tarea que corresponde a su estado actual.
 func update_objective() -> void:
 	pass
 
@@ -120,6 +123,7 @@ func on_hint_shown() -> void:
 
 
 # ---------------------------------------------------------------- CONSTRUCCIÓN
+# Crea un cuerpo estático con una colisión rectangular que impide que Nico atraviese el límite.
 func add_wall(r: Rect2) -> StaticBody2D:
 	var b := StaticBody2D.new()
 	b.name = "Limite"
@@ -164,6 +168,7 @@ func add_npc(who: String, pos: Vector2) -> Npc:
 	return n
 
 
+# Coloca un objeto coleccionable y conecta su recolección con la lógica del nivel.
 func add_pickup(kind: String, pos: Vector2, value := 0) -> Pickup:
 	var p := Pickup.new(kind, value)
 	p.position = pos
@@ -195,6 +200,7 @@ func mission_block() -> String:
 	return ""
 
 
+# Coloca la puerta y conecta el aviso de que el jugador la ha cruzado.
 func add_gate(style: String, pos: Vector2, scale_k := 1.0) -> Gate:
 	var g := Gate.new(style, scale_k)
 	g.position = pos
@@ -242,6 +248,7 @@ func add_jungle_border(y: float, x0: float, x1: float, step := 120.0, seed_value
 
 # ---------------------------------------------------------------- FLUJO
 ## Diálogo bloqueante (usar con await).
+# Muestra las líneas del diálogo y espera a que el jugador las cierre antes de continuar la interacción.
 func say(speaker: String, lines: Array, npc: Npc = null) -> void:
 	busy = true
 	nico.can_move = false
@@ -258,6 +265,7 @@ func say(speaker: String, lines: Array, npc: Npc = null) -> void:
 
 
 ## Abre un puzzle (pausa el juego). Devuelve true si se resolvió.
+# Suspende temporalmente el control de Nico. La señal solved registra el acierto y closed permite reanudar el juego y devolver el resultado.
 func open_puzzle(p: PuzzlePanel) -> bool:
 	puzzle = p
 	busy = true
@@ -276,12 +284,14 @@ func open_puzzle(p: PuzzlePanel) -> bool:
 	return result["ok"]
 
 
+# Crea el candado con su solución. Solo un resultado correcto lleva a unlock_gate().
 func open_lock(gate: Gate, code: String, icons: Array[Texture2D], captions: Array[String] = [], hint := "") -> void:
 	var ok: bool = await open_puzzle(CodeLock.new(code, icons, captions, hint))
 	if ok:
 		await unlock_gate(gate, code)
 
 
+# Espera a que se abra la puerta, registra el código en Game, actualiza el HUD y devuelve el control al jugador.
 func unlock_gate(gate: Gate, code: String) -> void:
 	busy = true
 	nico.can_move = false
@@ -295,6 +305,7 @@ func unlock_gate(gate: Gate, code: String) -> void:
 	update_objective()
 
 
+# Al cruzar una puerta abierta inicia la transición. _exiting evita que se solicite dos veces.
 func _on_gate_entered() -> void:
 	if _exiting:
 		return
@@ -304,6 +315,7 @@ func _on_gate_entered() -> void:
 	Game.next_level()
 
 
+# Si el nivel está disponible, contabiliza el uso de la pista y muestra el mensaje del guía.
 func request_hint() -> void:
 	if busy or pause_menu.is_open():
 		return

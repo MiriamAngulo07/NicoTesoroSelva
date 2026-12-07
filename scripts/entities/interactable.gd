@@ -24,15 +24,18 @@ func _init(radius := 46.0, offset := Vector2(0, -100)) -> void:
 	add_child(cs)
 
 
+# Indica si este objeto puede ser elegido por el detector de Nico.
 func is_enabled() -> bool:
 	return enabled and is_visible_in_tree()
 
 
+# Notifica mediante una señal que Nico actuó sobre el objeto. El nivel decide la respuesta.
 func interact(by: Node) -> void:
 	if enabled:
 		interacted.emit(by)
 
 
+# Controla si aparece la indicación de interacción junto al objeto.
 func show_prompt(on: bool) -> void:
 	if on and _bubble == null:
 		_bubble = _make_bubble()

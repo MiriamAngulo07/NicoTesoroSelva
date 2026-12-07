@@ -10,6 +10,7 @@ var level := 0
 var _continue: Button
 
 
+# Prepara la pantalla con los datos del nivel que el jugador acaba de terminar.
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	level = clampi(Game.current_level, 0, 2)
@@ -23,12 +24,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		_on_continue()
 
 
+# Pide a Game cargar el siguiente nivel cuando el jugador confirma.
 func _on_continue() -> void:
 	if get_tree().current_scene != self:
 		return
 	Game.goto_level(level + 1)
 
 
+# Organiza el título, la información educativa, la clave obtenida y el botón para seguir.
 func _build() -> void:
 	var bg := ShapeLayer.new()
 	bg.texture = Art.tex("grass")

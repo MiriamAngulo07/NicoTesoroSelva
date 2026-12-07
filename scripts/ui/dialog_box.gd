@@ -53,6 +53,7 @@ func _ready() -> void:
 	_panel.visible = false
 
 
+# Recibe un turno de diálogo y prepara las líneas que se mostrarán en orden.
 func show_lines(speaker: String, lines: Array) -> void:
 	_lines = lines
 	_index = 0
@@ -87,6 +88,7 @@ func _done_typing() -> void:
 	_arrow.modulate.a = 1.0
 
 
+# Avanza a la siguiente línea o concluye el diálogo cuando termina la lista.
 func _advance() -> void:
 	if _typing:
 		_tween.kill()
@@ -102,6 +104,7 @@ func _advance() -> void:
 		_show_current()
 
 
+# Procesa el control de avance mientras el diálogo está abierto.
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_open:
 		return

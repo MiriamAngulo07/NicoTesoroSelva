@@ -36,6 +36,7 @@ func _ready() -> void:
 	Art.add_sway(sprite, 0.02, 2.2)
 
 
+# Inicia la respuesta del arbusto cuando Nico interactúa con su área.
 func _on_interact() -> void:
 	if gate_check.is_valid():
 		var msg: String = gate_check.call()
@@ -50,6 +51,7 @@ func has_item() -> bool:
 	return hidden_kind != "" and not searched
 
 
+# Ejecuta la animación del arbusto y, si hay un objeto oculto disponible, lo revela.
 func shake() -> void:
 	Audio.play("bush")
 	var tw := create_tween()

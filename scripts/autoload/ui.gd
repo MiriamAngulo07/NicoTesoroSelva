@@ -11,6 +11,7 @@ const RED := Color("#e0574b")
 const GOLD := Color("#f6c431")
 
 
+# Centraliza el aspecto de las tarjetas mediante una configuración de estilo reutilizable.
 func panel_style(bg := CREAM, radius := 24, border := 5) -> StyleBoxFlat:
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = bg
@@ -41,6 +42,7 @@ func label(text: String, size := 26, color := INK, outline := 0, outline_color :
 	return l
 
 
+# Construye un botón con el estilo del juego. La pantalla que lo crea conecta la acción correspondiente.
 func button(text: String, color := GREEN, size := 30, focusable := false) -> Button:
 	var b := Button.new()
 	b.text = text
@@ -85,6 +87,7 @@ func button(text: String, color := GREEN, size := 30, focusable := false) -> But
 
 
 ## Pequeña animación de "rebote" para dar vida a la interfaz.
+# Anima brevemente la escala para destacar un elemento de interfaz.
 func pop(c, amount := 1.12, time := 0.18) -> void:
 	if not c.is_inside_tree():
 		return
@@ -93,6 +96,7 @@ func pop(c, amount := 1.12, time := 0.18) -> void:
 	tw.tween_property(c, "scale", Vector2.ONE, time * 0.6).set_trans(Tween.TRANS_SINE)
 
 
+# Desplaza un elemento de lado a lado para dar retroalimentación visual.
 func shake(c, strength := 12.0) -> void:
 	if not c.is_inside_tree():
 		return
@@ -106,6 +110,7 @@ func shake(c, strength := 12.0) -> void:
 
 ## Espera ligada a un nodo: si el nodo se libera (cambio de escena), la espera
 ## se cancela sin errores. Uso: await UI.delay(self, 0.5)
+# Devuelve la espera que usan las secuencias para espaciar diálogos y animaciones.
 func delay(owner_node: Node, seconds: float) -> Signal:
 	var t := Timer.new()
 	t.one_shot = true

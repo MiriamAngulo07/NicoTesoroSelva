@@ -15,6 +15,7 @@ var _objective_panel: PanelContainer
 var _level_label: Label
 
 
+# Construye los elementos persistentes del nivel, como el objetivo, los códigos y los botones.
 func _ready() -> void:
 	layer = 10
 	var root := Control.new()
@@ -85,6 +86,7 @@ func set_level_name(text: String) -> void:
 	_level_label.text = text
 
 
+# Actualiza el texto de la tarea según el estado de la misión.
 func set_objective(text: String) -> void:
 	if _objective.text == text:
 		return
@@ -93,6 +95,7 @@ func set_objective(text: String) -> void:
 	UI.pop(_objective_panel, 1.06, 0.3)
 
 
+# Vuelve a mostrar los fragmentos de código registrados en el progreso.
 func refresh_codes() -> void:
 	for g in 3:
 		var code: String = Game.codes[g]
@@ -108,6 +111,7 @@ func refresh_codes() -> void:
 
 
 ## Animación de los dígitos que "vuelan" a sus casillas.
+# Actualiza el HUD al revelar el fragmento obtenido en un nivel.
 func reveal_code(level: int, code: String) -> void:
 	refresh_codes()
 	for d in 2:

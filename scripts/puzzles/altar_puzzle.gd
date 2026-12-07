@@ -24,6 +24,7 @@ func _init() -> void:
 	card_size = Vector2(1060, 630)
 
 
+# Usa los valores de CLUES y los operadores de la ecuación para obtener el resultado correcto.
 static func evaluate(eq: Dictionary) -> int:
 	var terms: Array = eq["terms"]
 	var ops: Array = eq["ops"]
@@ -34,6 +35,7 @@ static func evaluate(eq: Dictionary) -> int:
 	return total
 
 
+# Une los resultados de las dos operaciones en el orden en que aparecen.
 static func expected_code() -> String:
 	return str(evaluate(EQUATIONS[0])) + str(evaluate(EQUATIONS[1]))
 
@@ -124,6 +126,7 @@ func _on_box_input(event: InputEvent, e: int) -> void:
 		_select(e)
 
 
+# Cambia la casilla activa para que el teclado numérico escriba en ella.
 func _select(e: int) -> void:
 	if _done[e]:
 		e = 1 - e
@@ -143,6 +146,7 @@ func _select(e: int) -> void:
 		_box_panels[i].add_theme_stylebox_override("panel", sb)
 
 
+# Copia el número seleccionado a la respuesta de la casilla activa.
 func _type(n: int) -> void:
 	if _done[_selected]:
 		return
@@ -155,6 +159,7 @@ func _type(n: int) -> void:
 			_select(1 - _selected)
 
 
+# Valida cada operación por separado. Conserva los aciertos y permite corregir las casillas incorrectas.
 func _check() -> void:
 	if _answers[0] < 0 and not _done[0] or _answers[1] < 0 and not _done[1]:
 		say("Escribe un número en cada casilla.")

@@ -14,6 +14,7 @@ var _step_timer := 0.0
 var _prompt_target: Interactable = null
 
 
+# Monta el cuerpo del personaje, su animación y el área que detecta objetos cercanos.
 func _ready() -> void:
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
 	add_to_group("player")
@@ -41,6 +42,7 @@ func _ready() -> void:
 	add_child(_zone)
 
 
+# Parte con dirección cero. Si can_move lo permite, lee las cuatro acciones, multiplica la dirección por SPEED y mueve el cuerpo con sus colisiones.
 func _physics_process(delta: float) -> void:
 	var dir := Vector2.ZERO
 	if can_move:
@@ -51,6 +53,7 @@ func _physics_process(delta: float) -> void:
 	_update_prompt()
 
 
+# Usa la dirección para elegir la orientación y la animación de caminar o reposo. delta permite medir el intervalo entre pasos.
 func _animate(dir: Vector2, delta: float) -> void:
 	if dir.length() > 0.1:
 		if absf(dir.x) > absf(dir.y):
@@ -72,6 +75,7 @@ func _play(anim: String) -> void:
 		sprite.play(anim)
 
 
+# Cuando llega la acción interact y Nico tiene el control, entrega la interacción al objeto habilitado más cercano.
 func _unhandled_input(event: InputEvent) -> void:
 	if not can_move:
 		return
@@ -82,6 +86,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			t.interact(self)
 
 
+# Recorre las áreas superpuestas, filtra los objetos interactivos habilitados y conserva el de menor distancia. Devuelve null si no encuentra ninguno.
 func nearest_interactable() -> Interactable:
 	var best: Interactable = null
 	var best_d := INF
@@ -94,6 +99,7 @@ func nearest_interactable() -> Interactable:
 	return best
 
 
+# Actualiza qué objeto muestra el aviso de interacción según la posición actual de Nico.
 func _update_prompt() -> void:
 	var t: Interactable = nearest_interactable() if can_move else null
 	if t != _prompt_target:
@@ -114,6 +120,7 @@ func celebrate() -> void:
 
 
 ## Camina automáticamente hasta un punto (usado al cruzar puertas).
+# Mueve al personaje hacia una posición durante una secuencia controlada por el juego.
 func walk_to(target: Vector2, speed := 160.0) -> void:
 	can_move = false
 	var dir := (target - position).normalized()

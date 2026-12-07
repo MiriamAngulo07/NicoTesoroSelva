@@ -21,6 +21,7 @@ func _init(style_name := "jungle", scale_k := 1.0) -> void:
 	k = scale_k
 
 
+# Prepara el sprite, las colisiones y las áreas de interacción de la puerta.
 func _ready() -> void:
 	_visual = Node2D.new()
 	_visual.scale = Vector2(k, k)
@@ -75,6 +76,7 @@ func _add_rect(parent: Node, center: Vector2, size: Vector2) -> CollisionShape2D
 	return cs
 
 
+# Actualiza el estado de la puerta y ejecuta la apertura para permitir el paso.
 func open(instant := false) -> void:
 	if is_open:
 		return

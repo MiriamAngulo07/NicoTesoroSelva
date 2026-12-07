@@ -18,6 +18,7 @@ var is_solved := false
 var _closing := false
 
 
+# Arma la tarjeta común, conecta el cierre y llama a build_content() para que el acertijo añada sus controles.
 func _ready() -> void:
 	layer = 20
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -64,6 +65,7 @@ func _ready() -> void:
 
 
 ## Cada puzzle construye aquí su contenido.
+# Cada acertijo redefine este método para colocar su contenido en la tarjeta compartida.
 func build_content() -> void:
 	pass
 
@@ -80,6 +82,7 @@ func say(text: String, mood := "info") -> void:
 	UI.pop(message, 1.08, 0.25)
 
 
+# Muestra retroalimentación de error sin dar el ejercicio por terminado.
 func wrong(text: String) -> void:
 	Audio.play("wrong")
 	say(text, "bad")
@@ -111,6 +114,7 @@ func show_code_reward(code: String, label_text := "¡Código encontrado!", pos :
 	content.add_child(ok)
 
 
+# Marca el panel como resuelto y notifica al nivel mediante una señal.
 func succeed() -> void:
 	if is_solved:
 		return
@@ -119,6 +123,7 @@ func succeed() -> void:
 	close()
 
 
+# Gestiona el cierre una sola vez y avisa al nivel que puede reanudar la partida.
 func close() -> void:
 	if _closing:
 		return
@@ -174,6 +179,7 @@ class Draggable extends Control:
 			l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			add_child(l)
 
+	# Gestiona el inicio, movimiento y fin del arrastre desde los eventos del ratón.
 	func _gui_input(event: InputEvent) -> void:
 		if locked:
 			return

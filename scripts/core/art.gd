@@ -11,6 +11,7 @@ static func clear_cache() -> void:
 	_frames_cache.clear()
 
 
+# Obtiene la textura de un recurso y la reutiliza a través de la caché.
 static func tex(sprite_name: String) -> Texture2D:
 	return load(SPR % sprite_name)
 
@@ -25,6 +26,7 @@ static func sprite(sprite_name: String, scale_factor := 1.0) -> Sprite2D:
 
 
 ## anims: nombre -> [fila, columna_inicial, cantidad, fps, bucle]
+# Recorta una hoja de sprites y agrupa sus cuadros en animaciones reproducibles.
 static func frames_from_sheet(sheet: String, fw: int, fh: int, anims: Dictionary) -> SpriteFrames:
 	if _frames_cache.has(sheet):
 		return _frames_cache[sheet]
@@ -93,6 +95,7 @@ static func portrait(speaker: String) -> Texture2D:
 
 
 ## Movimiento de "vaivén" (viento) para vegetación: sesgo oscilante desde la base.
+# Anima una oscilación repetida en un elemento del escenario.
 static func add_sway(node: Node2D, amount := 0.035, period := 1.8) -> void:
 	if not node.is_inside_tree():
 		return
@@ -113,6 +116,7 @@ static func add_bob(node: Node2D, height := 6.0, period := 0.9) -> void:
 	tw.tween_property(node, "position:y", base_y, period).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 
+# Prepara partículas decorativas para reforzar una animación o recompensa.
 static func sparkles(amount := 16, color := Color(1, 0.9, 0.4), one_shot := true) -> CPUParticles2D:
 	var p := CPUParticles2D.new()
 	p.amount = amount

@@ -25,6 +25,7 @@ func _init() -> void:
 	start_pos = Vector2(100, 500)
 
 
+# Dibuja el río y coloca las cinco piedras, a Lola, la puerta y el puente.
 func build_level() -> void:
 	ground.texture = Art.tex("grass")
 	ground.add_rect(Rect2(RIVER.position.x - 16, 0, RIVER.size.x + 32, 720), Color("#d9c48f"))
@@ -82,6 +83,7 @@ func build_level() -> void:
 	add_butterflies(3, Rect2(100, 300, 1000, 300))
 
 
+# Arma el puente y configura la zona del hueco que mantiene bloqueado el paso.
 func _build_bridge() -> void:
 	var x0 := RIVER.position.x - 16
 	var x1 := RIVER.end.x + 16
@@ -128,6 +130,7 @@ func mission_block() -> String:
 	return "" if talked else "¡Primero habla con Lola!"
 
 
+# Guarda el valor de cada piedra recogida para que pueda usarse como candidata en el acertijo.
 func on_pickup(item: Pickup) -> void:
 	stones.append(item.value)
 	update_objective()
@@ -151,6 +154,7 @@ func _on_lola() -> void:
 		await say("Lola", ["Recuerda: las piedras doradas del puente fueron el 8 y el 5."], lola)
 
 
+# Comprueba el avance de la misión antes de abrir el acertijo con las piedras recogidas.
 func _on_bridge() -> void:
 	if repaired:
 		return
@@ -165,6 +169,7 @@ func _on_bridge() -> void:
 		await _repair_bridge()
 
 
+# Actualiza el puente resuelto, sus elementos visuales y la colisión que impedía cruzarlo.
 func _repair_bridge() -> void:
 	repaired = true
 	busy = true
@@ -191,6 +196,7 @@ func _repair_bridge() -> void:
 			"Las piedras doradas fueron el 8 y el 5. ¡Ese es el código de la puerta del otro lado!"], lola)
 
 
+# Abre el candado del río con la solución de las dos secuencias.
 func _on_gate() -> void:
 	await open_lock(gate, Game.SOLUTIONS[1], tex_list(["stone_gold", "stone_gold"]), ["Arriba", "Abajo"], "¿Qué piedras doradas pusiste en el puente? Primero la de arriba.")
 

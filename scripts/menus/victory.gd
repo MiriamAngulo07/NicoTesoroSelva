@@ -2,6 +2,7 @@ extends Control
 ## Pantalla de victoria: cofre abierto, estrellas por nivel (según pistas usadas),
 ## tiempo total, mensaje educativo y opciones para volver a jugar.
 
+# Construye la pantalla final con el resultado de la partida y conecta los botones de reinicio, créditos y regreso al menú.
 func _ready() -> void:
 	Audio.play_music("jungle")
 	set_anchors_preset(Control.PRESET_FULL_RECT)

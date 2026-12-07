@@ -59,6 +59,7 @@ func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 
 
+# Detecta la llegada del jugador al área del objeto e intenta iniciar la recolección.
 func _on_body_entered(body: Node) -> void:
 	if body is Nico and not _taken:
 		if gate_check.is_valid():
@@ -86,6 +87,7 @@ func _float_text(t: String) -> void:
 	tw.chain().tween_callback(l.queue_free)
 
 
+# Gestiona la recolección y notifica al nivel para que actualice el progreso.
 func collect() -> void:
 	if _taken:
 		return

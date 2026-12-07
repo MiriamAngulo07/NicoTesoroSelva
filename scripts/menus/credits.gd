@@ -20,6 +20,7 @@ var _roll: VBoxContainer
 var _finished := false
 
 
+# Prepara el fondo y la lista de créditos que se muestra al entrar en la escena.
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	Audio.play_music("jungle")
@@ -32,6 +33,7 @@ func _ready() -> void:
 	back.grab_focus.call_deferred()
 
 
+# Actualiza el desplazamiento del contenido durante la reproducción.
 func _process(delta: float) -> void:
 	if _finished:
 		return
@@ -51,12 +53,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		_back()
 
 
+# Vuelve al menú a través del controlador global Game.
 func _back() -> void:
 	if get_tree().current_scene != self:
 		return
 	Game.go_to_menu()
 
 
+# Construye las secciones de texto que forman la lista de créditos.
 func _build_roll() -> void:
 	_roll = VBoxContainer.new()
 	_roll.add_theme_constant_override("separation", 14)

@@ -12,6 +12,7 @@ func _init(who := "Toto") -> void:
 	npc_name = who
 
 
+# Configura la presentación y el área mediante la cual Nico puede hablar con el personaje.
 func _ready() -> void:
 	var is_toto := npc_name == "Toto"
 	add_child(Shadow.new(26 if is_toto else 20, 8))
@@ -31,6 +32,7 @@ func _ready() -> void:
 	add_child(area)
 
 
+# Cambia la animación del personaje según el estado de la conversación.
 func set_talking(on: bool) -> void:
 	if npc_name == "Lola":
 		sprite.play("talk" if on else "idle")

@@ -5,6 +5,7 @@ extends RefCounted
 
 
 ## Elemento estático con sombra y, opcionalmente, colisión y vaivén.
+# Construye un elemento de escenario que LevelBase puede colocar en distintas posiciones.
 static func prop(tex_name: String, pos: Vector2, collider := Vector2.ZERO, shadow_w := 0.0, scale_k := 1.0) -> Node2D:
 	var root: Node2D = StaticBody2D.new() if collider != Vector2.ZERO else Node2D.new()
 	root.position = pos
@@ -23,6 +24,7 @@ static func prop(tex_name: String, pos: Vector2, collider := Vector2.ZERO, shado
 	return root
 
 
+# Construye la antorcha animada que se usa como decoración.
 static func torch(pos: Vector2) -> Node2D:
 	var root := Node2D.new()
 	root.position = pos
